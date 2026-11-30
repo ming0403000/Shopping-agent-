@@ -191,6 +191,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </section>
 
     <section class="panel">
+      <h2>訂單接收</h2>
+      <p class="hint">貼上 Google 試算表訂單程式的「網頁應用程式網址」（https://script.google.com/macros/s/…/exec）。設定好後，客人在網站按「送出訂單」就會直接進到你的試算表並寄通知信給你。留空的話，網站會改成讓客人複製訊息傳 LINE。設定方法見 repo 裡的「訂單後台/設定教學.md」。</p>
+      <div class="field"><label for="s-orderEndpoint">訂單接收網址</label><input id="s-orderEndpoint" data-shop="orderEndpoint" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false"></div>
+    </section>
+
+    <section class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <div><h2>商品分類</h2><p class="hint">就是網站上「全部」旁邊的分類按鈕。沒有商品的分類不會顯示在網站上。</p></div>
         <button class="btn btn-ghost btn-sm" type="button" id="addCatBtn">＋ 新增分類</button>
