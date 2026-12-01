@@ -207,5 +207,6 @@
       "name": "Stanley"
     }
   ],
-  "siteName": "明箱小舖｜紐約代購"
+  "siteName": "明箱小舖｜紐約代購",
+  "orderEndpoint": "https://script.google.com/macros/s/AKfycbyrRqPaG34M8xkQj_oNqTeosrmqRDHLbE6q2HxBT_2XfYmhTXgaE7XNdAzZKKK7awvH/exec"
 }
