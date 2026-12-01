@@ -525,12 +525,8 @@ document.getElementById("orderForm").addEventListener("submit", async e => {
     Object.keys(cart).forEach(k => delete cart[k]); rerender();
     ["o-store","o-note"].forEach(id => document.getElementById(id).value = "");
   }catch(ex){
-    if(ex.userMsg){ err.textContent = ex.userMsg; err.hidden = false; }
-    else{
-      document.getElementById("o-out").textContent = msg;
-      document.getElementById("o-result").hidden = false;
-      document.getElementById("o-copied").hidden = true;
-    }
+    err.textContent = ex.userMsg || "送出失敗，可能是網路不穩，請再按一次「送出訂單」。";
+    err.hidden = false;
   }finally{ btn.disabled = false; btn.textContent = "送出訂單"; }
 });
 document.getElementById("o-copy").addEventListener("click", () => copyText(document.getElementById("o-out").textContent, document.getElementById("o-copied"), document.getElementById("o-out")));
@@ -562,12 +558,8 @@ document.getElementById("wishForm").addEventListener("submit", async e => {
     ["w-link","w-budget","w-note"].forEach(id => document.getElementById(id).value = "");
     document.getElementById("w-qty").value = 1;
   }catch(ex){
-    if(ex.userMsg){ err.textContent = ex.userMsg; err.hidden = false; }
-    else{
-      document.getElementById("w-out").textContent = msg;
-      document.getElementById("w-result").hidden = false;
-      document.getElementById("w-copied").hidden = true;
-    }
+    err.textContent = ex.userMsg || "送出失敗，可能是網路不穩，請再按一次「送出許願」。";
+    err.hidden = false;
   }finally{ btn.disabled = false; btn.textContent = "送出許願"; }
 });
 document.getElementById("w-copy").addEventListener("click", () => copyText(document.getElementById("w-out").textContent, document.getElementById("w-copied"), document.getElementById("w-out")));
