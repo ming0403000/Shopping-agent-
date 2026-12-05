@@ -19,9 +19,10 @@
       "category": "cmwovguph",
       "name": "SNOOPY 托特包",
       "description": "",
-      "price": 1980,
+      "price": 1000,
       "status": "preorder",
-      "image": "images/pmwusdwys-mwuseam9.jpg"
+      "image": "images/pmwusdwys-mwuseam9.jpg",
+      "originalPrice": 1980
     },
     {
       "id": "pmwt7a0hi",
