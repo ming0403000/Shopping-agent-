@@ -59,6 +59,16 @@ header.top .sub{color:var(--muted);font-size:.9rem}
 .field label{font-size:.8rem;font-weight:500;color:var(--muted)}
 .field input,.field select{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:var(--bg);width:100%}
 .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.field textarea{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:var(--bg);width:100%;resize:vertical;line-height:1.6}
+.heropv{border:1px dashed var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.heropv .pv-title{font-size:1.4rem;line-height:1.35;font-weight:500}
+.heropv .pv-title em{font-style:normal;color:#D2486F}
+.heropv .pv-lede{margin:0;color:var(--muted);font-size:.9rem}
+.heropv .pv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.heropv .pv-b1,.heropv .pv-b2{border-radius:999px;padding:4px 14px;font-size:.85rem}
+.heropv .pv-b1{background:#D2486F;color:#fff}
+.heropv .pv-b2{border:1px solid var(--line)}
 .err{color:var(--rose);font-size:.88rem}
 .ok{color:var(--ok);font-size:.88rem}
 ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
@@ -120,6 +130,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 @media (max-width:760px){
   .grid5{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr}
   .prow{grid-template-columns:auto minmax(0,1fr)}
   .prow .fieldcol{grid-column:1/-1}
   .fields{grid-template-columns:1fr 1fr}
@@ -176,6 +187,26 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <span>預覽：</span>
         <span class="brand"><span class="dot" aria-hidden="true"></span><span data-namepv></span></span>
         <span>LINE 訊息開頭：<b>【<span data-namepv></span>｜訂單】</b></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div><h2>首頁大標題區</h2><p class="hint">網站首頁最上方的大標題、介紹文字和兩個按鈕。留空的欄位會顯示灰色的預設文字。</p></div>
+      <div class="grid3">
+        <div class="field"><label for="s-heroLine1">大標題第一行</label><input id="s-heroLine1" data-shop="heroLine1" maxlength="20" placeholder="紐約買得到的，"></div>
+        <div class="field"><label for="s-heroHighlight">第二行粉紅色字</label><input id="s-heroHighlight" data-shop="heroHighlight" maxlength="10" placeholder="幫你"></div>
+        <div class="field"><label for="s-heroLine2">第二行其他字</label><input id="s-heroLine2" data-shop="heroLine2" maxlength="20" placeholder="寄回台灣"></div>
+      </div>
+      <div class="field"><label for="s-heroLede">介紹文字</label><textarea id="s-heroLede" data-shop="heroLede" maxlength="150" rows="3" placeholder="Jellycat、Sonny Angel、水壺、Trader Joe's 購物袋…在紐約實體店和官網幫你挑選，集中裝箱國際寄送，攤下來的運費更省。現貨直接下單，網站上沒有的也可以許願。"></textarea></div>
+      <div class="grid3">
+        <div class="field"><label for="s-heroBtn1">粉紅按鈕文字（連到全部商品）</label><input id="s-heroBtn1" data-shop="heroBtn1" maxlength="12" placeholder="逛全部商品"></div>
+        <div class="field"><label for="s-heroBtn2">白色按鈕文字（連到購物說明）</label><input id="s-heroBtn2" data-shop="heroBtn2" maxlength="12" placeholder="怎麼購買？"></div>
+      </div>
+      <div class="heropv" aria-live="polite">
+        <span class="hint">預覽：</span>
+        <div class="pv-title"><span data-heropv="heroLine1"></span><br><em data-heropv="heroHighlight"></em><span data-heropv="heroLine2"></span></div>
+        <p class="pv-lede" data-heropv="heroLede"></p>
+        <div class="pv-btns"><span class="pv-b1" data-heropv="heroBtn1"></span><span class="pv-b2" data-heropv="heroBtn2"></span></div>
       </div>
     </section>
 
@@ -345,7 +376,14 @@ function imgSrc(path){
 }
 function renderShop(){
   document.querySelectorAll("[data-shop]").forEach(inp => inp.value = DATA[inp.dataset.shop] ?? "");
-  renderName();
+  renderName(); renderHeroPreview();
+}
+/* 首頁大標題預覽：空白時用欄位的灰色預設字 */
+function renderHeroPreview(){
+  document.querySelectorAll("[data-heropv]").forEach(el => {
+    const k = el.dataset.heropv; const inp = document.querySelector(`[data-shop="${k}"]`);
+    el.textContent = String(DATA[k] || "").trim() || (inp ? inp.placeholder : "");
+  });
 }
 function renderName(){
   const n = String(DATA.siteName || "").trim() || DEFAULT_SITE_NAME;
@@ -419,7 +457,7 @@ document.addEventListener("input", e => {
     return;
   }
   const s = e.target.dataset.shop;
-  if (s){ DATA[s] = e.target.value; setDirty(true); if (s === "siteName") renderName(); return; }
+  if (s){ DATA[s] = e.target.value; setDirty(true); if (s === "siteName") renderName(); if (s.startsWith("hero")) renderHeroPreview(); return; }
   const k = e.target.dataset.k; if (!k) return;
   const i = Number(e.target.closest(".prow").dataset.i);
   if (k === "category") queueMicrotask(() => renderCats());

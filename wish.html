@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>許願代購｜奇斯小舖</title>
+<meta name="description" content="網站上沒有的款式，貼連結給我們，確認後報價。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23D2486F'/%3E%3Ccircle cx='10' cy='7.5' r='3.6' fill='white'/%3E%3Cpath d='M5 16.5 L10 10 L15 16.5 Z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="wish" data-title="許願代購">
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="7" r="4.5" fill="#fff"/><path d="M4 18 L10 10 L16 18 Z" fill="#fff"/></svg></span><span class="siteName">奇斯小舖</span></a>
+    <nav class="links" aria-label="主選單">
+      <a href="index.html" data-nav="home">首頁</a>
+      <a href="shop.html" data-nav="shop">全部商品</a>
+      <a href="guide.html" data-nav="guide">購物說明</a>
+      <a href="wish.html" data-nav="wish">許願代購</a>
+      <a href="faq.html" data-nav="faq">常見問題</a>
+      <a href="about.html" data-nav="about">關於我們</a>
+    </nav>
+    <a class="cart-link" href="order.html">購物清單 <span class="count" data-zero>0</span></a>
+  </header>
+  <div class="airmail" aria-hidden="true"></div>
+
+  <div class="page-head"><h1>許願代購</h1><p>網站上沒有的款式，貼官網連結或寫款式名稱給我們，確認買得到後會聯絡你報價，<strong>報價前不收任何費用</strong>。</p></div>
+  <section style="padding-top:20px">
+    <form class="panel" id="wishForm" novalidate style="max-width:760px">
+      <div class="field"><label for="w-link">商品連結或名稱</label><input id="w-link" placeholder="貼上官網連結，或寫款式名稱"></div>
+      <div class="row2">
+        <div class="field"><label for="w-qty">數量</label><input id="w-qty" type="number" min="1" value="1"></div>
+        <div class="field"><label for="w-budget">預算上限（NT$）</label><input id="w-budget" type="number" min="0" placeholder="例：3000"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="w-name">姓名</label><input id="w-name" placeholder="王小明"></div>
+        <div class="field"><label for="w-line">LINE ID 或手機</label><input id="w-line" placeholder="LINE ID / 09xx-xxx-xxx"></div>
+      </div>
+      <div class="field"><label for="w-note">其他需求</label><textarea id="w-note" placeholder="顏色、尺寸、可接受的替代款…"></textarea></div>
+      <input type="text" name="website" id="w-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="w-err" hidden></p>
+      <div class="actions"><button type="submit" class="btn btn-primary" id="w-submit">送出許願</button></div>
+      <div class="done" id="w-done" hidden role="status">
+        <b>許願已送出！</b>
+        <span>許願編號：<code id="w-id"></code></span>
+        <span>我們確認後會透過 LINE 或電話跟你報價。</span>
+      </div>
+    </form>
+  </section>
+  <section>
+    <div class="prose">
+      <h2>哪些東西可以許願？</h2>
+      <ul>
+        <li>紐約實體店或美國官網買得到的娃娃、玩具、收藏周邊、包包、水壺等</li>
+        <li>限定款、聯名款可以詢問，但不保證買得到，會先跟你確認</li>
+        <li>食品、保健品、化妝品、液體等受台灣法規限制的商品恕不代購（<a href="faq.html">原因看常見問題</a>）</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="airmail" aria-hidden="true" style="margin-top:40px"></div>
+  <footer>
+    <div class="about-col">
+      <h4 class="siteName">奇斯小舖</h4>
+      <p>紐約實體店與官網代購，集中裝箱空運回台灣。</p>
+      <div class="contact" style="margin-top:10px" data-needs-line hidden>LINE：<code class="lineIdText"></code><button class="btn btn-ghost btn-sm copyLineId" type="button">複製</button><a class="btn btn-line btn-sm lineLink" href="#" target="_blank" rel="noopener">加入好友</a></div>
+    </div>
+    <div><h4>購物</h4><ul><li><a href="shop.html">全部商品</a></li><li><a href="shop.html?status=instock">現貨</a></li><li><a href="shop.html?status=preorder">預購</a></li><li><a href="wish.html">許願代購</a></li><li><a href="order.html">購物清單</a></li></ul></div>
+    <div><h4>購物說明</h4><ul><li><a href="guide.html#steps">代購流程</a></li><li><a href="guide.html#fees">費用與運費</a></li><li><a href="guide.html#payment">付款方式</a></li><li><a href="guide.html#returns">退換貨政策</a></li><li><a href="faq.html">常見問題</a></li></ul></div>
+    <div><h4>關於</h4><ul><li><a href="about.html">關於我們</a></li><li><a href="about.html#contact">聯絡我們</a></li><li><a href="guide.html#safety">付款安全提醒</a></li></ul></div>
+    <p class="legal">© 2026 <span class="siteName">奇斯小舖</span>・本站為個人代購服務，與商品品牌無合作關係，商品名稱與商標屬各品牌所有。</p>
+  </footer>
+</div>
+<div class="cartbar" id="cartbar" hidden>
+  <span id="cartbarText">已選 0 件</span>
+  <a href="order.html">去填單</a>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
