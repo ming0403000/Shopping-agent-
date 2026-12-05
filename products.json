@@ -35,7 +35,7 @@
     {
       "id": "pmwt6otqa",
       "category": "doll",
-      "name": "Sony Angel Hippers 系列 (歡迎詢問)",
+      "name": "Sonny Angel Hippers 系列 (歡迎詢問)",
       "description": "普通款、限定系列皆可做詢問~",
       "price": 9999999,
       "status": "preorder",
@@ -180,11 +180,11 @@
   "categories": [
     {
       "id": "doll",
-      "name": "Jelly Cats 食物系列"
+      "name": "JellyCat 食物系列"
     },
     {
       "id": "cmwklq364",
-      "name": "Jelly Cats 動物系列"
+      "name": "JellyCat 動物系列"
     },
     {
       "id": "tj",
