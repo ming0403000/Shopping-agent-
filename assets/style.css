@@ -238,3 +238,11 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px
 }
 .add.in:focus-visible .t-in{display:none}
 .add.in:focus-visible .t-rm{display:inline}
+
+/* 特價：原價劃掉，旁邊顯示特價 */
+.price .was{color:var(--muted);font-weight:400;font-size:.82em;margin-right:6px;text-decoration-thickness:1.5px}
+.price .now{color:var(--rose)}
+.cart-item .was{color:var(--muted);margin-right:4px}
+.cart-item .now{color:var(--rose)}
+.badge.sale{left:auto;right:10px;background:var(--rose);color:#fff}
+.badge.sale.inline{position:static;vertical-align:middle;margin-left:8px;font-family:var(--font-body);font-size:.8rem}

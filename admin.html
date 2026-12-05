@@ -93,7 +93,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .thumb{aspect-ratio:4/3;width:100%;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:var(--checker);display:grid;place-items:center;color:var(--muted);font-size:.8rem;text-align:center}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumbcol .btns{display:flex;gap:6px;flex-wrap:wrap}
-.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.fields{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
+.salehint{grid-column:1/-1;font-size:.82rem;margin-top:-4px}
+.salehint.ok{color:#2E8B62}.salehint.bad{color:#D2486F}
 .fields .wide{grid-column:1 / -1}
 .rowfoot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .newtag{font-size:.75rem;background:var(--navy-soft);color:var(--navy);border-radius:999px;padding:1px 9px}
@@ -392,6 +394,26 @@ function renderName(){
   document.title = `店主後台｜${n}`;
   $("nameCount").textContent = `${[...String(DATA.siteName || "")].length} / 30`;
 }
+/* 特價：products.json 的 price 永遠是「客人實際要付的價格」（訂單試算表用它算錢），
+   有特價時另外存 originalPrice＝原價，網站會把原價劃掉、旁邊顯示特價。 */
+const hasSale = p => Number(p.originalPrice) > Number(p.price) && Number(p.price) > 0;
+const listPriceOf = p => hasSale(p) ? p.originalPrice : p.price;
+const salePriceOf = p => hasSale(p) ? p.price : "";
+function saleHint(p){
+  if (!hasSale(p)) return p._saleBad ? `<span class="bad">特價要比原價低才會生效，現在網站會顯示原價。</span>` : "";
+  const off = Math.round((1 - p.price / p.originalPrice) * 100);
+  return `<span class="ok">特價中：網站顯示 <s>NT$${Number(p.originalPrice).toLocaleString()}</s> → NT$${Number(p.price).toLocaleString()}（省 ${off}%）</span>`;
+}
+function setPrices(i, row){
+  const p = DATA.products[i];
+  const list = row.querySelector('[data-price="list"]').value, sale = row.querySelector('[data-price="sale"]').value;
+  const L = list === "" ? "" : Number(list), S = sale === "" ? "" : Number(sale);
+  p._saleBad = false;
+  if (S !== "" && L !== "" && S > 0 && S < L){ p.price = S; p.originalPrice = L; }
+  else { p.price = L; delete p.originalPrice; if (S !== "") p._saleBad = true; }
+  row.querySelector("[data-salehint]").innerHTML = saleHint(p);
+  setDirty(true);
+}
 function renderList(){
   const list = $("list");
   if (!DATA.products.length){ list.innerHTML = `<p class="empty">還沒有商品。按右上角「新增商品」開始。</p>`; return; }
@@ -414,9 +436,11 @@ function renderList(){
       <div class="fieldcol" style="display:flex;flex-direction:column;gap:10px;min-width:0">
         <div class="fields">
           <div class="field namef"><label for="n-${i}">商品名稱 ${newIds.has(p.id) ? '<span class="newtag">新增</span>' : ""}</label><input id="n-${i}" data-k="name" value="${esc(p.name)}"></div>
-          <div class="field"><label for="pr-${i}">售價（NT$）</label><input id="pr-${i}" data-k="price" type="number" min="0" step="10" value="${esc(p.price)}"></div>
+          <div class="field"><label for="pr-${i}">原價（NT$）</label><input id="pr-${i}" data-price="list" type="number" min="0" step="10" value="${esc(listPriceOf(p))}"></div>
+          <div class="field"><label for="sp-${i}">特價（選填）</label><input id="sp-${i}" data-price="sale" type="number" min="0" step="10" placeholder="沒特價留空" value="${esc(salePriceOf(p))}"></div>
           <div class="field"><label for="st-${i}">狀態</label>
             <select id="st-${i}" data-k="status">${Object.entries(STATUS).map(([v,t]) => `<option value="${v}" ${p.status===v?"selected":""}>${t}</option>`).join("")}</select></div>
+          <p class="salehint" data-salehint>${saleHint(p)}</p>
           <div class="field wide"><label for="d-${i}">簡短說明</label><input id="d-${i}" data-k="description" value="${esc(p.description)}"></div>
         </div>
         <div class="rowfoot">
@@ -458,6 +482,7 @@ document.addEventListener("input", e => {
   }
   const s = e.target.dataset.shop;
   if (s){ DATA[s] = e.target.value; setDirty(true); if (s === "siteName") renderName(); if (s.startsWith("hero")) renderHeroPreview(); return; }
+  if (e.target.dataset.price){ const row = e.target.closest(".prow"); setPrices(Number(row.dataset.i), row); return; }
   const k = e.target.dataset.k; if (!k) return;
   const i = Number(e.target.closest(".prow").dataset.i);
   if (k === "category") queueMicrotask(() => renderCats());
@@ -619,7 +644,7 @@ $("publishBtn").addEventListener("click", async () => {
     }
     $("state").textContent = "更新商品資料…";
     const res = await gh("contents/products.json", {method:"PUT", body: JSON.stringify({
-      message: "更新商品資料", content: textToB64(JSON.stringify(DATA, null, 2) + "\n"), sha: fileSha, branch: BRANCH
+      message: "更新商品資料", content: textToB64(JSON.stringify(DATA, (k, v) => k === "_saleBad" ? undefined : v, 2) + "\n"), sha: fileSha, branch: BRANCH
     })});
     fileSha = res.content.sha;
     for (const k in pending) delete pending[k];

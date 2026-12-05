@@ -14,6 +14,12 @@ const fmt = n => "NT$" + Number(n||0).toLocaleString("en-US");
 /* 價格填 0 或 999999 以上＝「詢價」商品，顯示「歡迎詢價」，不算進小計 */
 const isAsk = p => !Number(p.price) || Number(p.price) >= 999999;
 const priceText = (p, qty=1) => isAsk(p) ? "歡迎詢價" : fmt(p.price*qty);
+/* 特價：price＝客人實際要付的價格；originalPrice 比 price 高時，原價劃掉、旁邊顯示特價 */
+const onSale = p => !isAsk(p) && Number(p.originalPrice) > Number(p.price);
+const offPct = p => Math.round((1 - p.price / p.originalPrice) * 100);
+const priceHTML = (p, qty=1) => onSale(p)
+  ? `<s class="was">${fmt(p.originalPrice*qty)}</s><span class="now">${fmt(p.price*qty)}</span>`
+  : esc(priceText(p, qty));
 const sumItems = items => items.reduce((s,i)=>s+(isAsk(i)?0:i.price*i.qty),0);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const val = id => $(id).value.trim();
@@ -85,13 +91,13 @@ function cardHTML(p){
   return `<article class="card">
     <a class="hit" href="${productURL(p)}">
       <div class="pic" style="background:${p.image ? "var(--bg)" : illoBg(p)}">
-        <span class="badge ${esc(p.status)}">${STATUS[p.status]||""}</span>${picHTML(p)}
+        <span class="badge ${esc(p.status)}">${STATUS[p.status]||""}</span>${onSale(p)?`<span class="badge sale">特價 −${offPct(p)}%</span>`:""}${picHTML(p)}
       </div>
       <div class="info" style="padding-bottom:0"><h3>${esc(p.name)}</h3>${p.description?`<p class="desc">${esc(p.description)}</p>`:""}</div>
     </a>
     <div class="info" style="flex:0;padding-top:6px">
       <div class="meta">
-        <span class="price">${priceText(p)}${p.status==="preorder"&&!isAsk(p)?' <small>訂金 30–50%</small>':''}</span>
+        <span class="price">${priceHTML(p)}${p.status==="preorder"&&!isAsk(p)?' <small>訂金 30–50%</small>':''}</span>
         ${addBtnHTML(p)}
       </div>
     </div>
@@ -204,7 +210,7 @@ function pageProduct(){
     <div class="body">
       <span class="badge ${esc(p.status)} status-badge">${STATUS[p.status]||""}</span>
       <h1>${esc(p.name)}</h1>
-      <div class="price">${priceText(p)}</div>
+      <div class="price">${priceHTML(p)}${onSale(p)?` <span class="badge sale inline">省 ${fmt(p.originalPrice-p.price)}</span>`:""}</div>
       ${p.description?`<p class="desc">${esc(p.description)}</p>`:""}
       <div class="buy">
         ${soldout ? `<button class="btn btn-ghost" disabled>已售完</button><a class="btn btn-primary" href="wish.html?item=${encodeURIComponent(p.name)}">許願補貨</a>` : `
@@ -252,9 +258,9 @@ function renderCart(){
     el.innerHTML = `<div class="cart-empty">還沒有選商品。<br><a href="shop.html">去逛逛商品</a>，或到<a href="wish.html">許願代購</a>貼連結。</div>`;
   } else {
     el.innerHTML = items.map(i => `<div class="cart-item">
-        <div style="min-width:0"><a href="${productURL(i)}" style="color:inherit">${esc(i.name)}</a><div class="mono" style="font-size:.8rem;color:var(--muted)">${priceText(i)} · ${STATUS[i.status]}</div></div>
+        <div style="min-width:0"><a href="${productURL(i)}" style="color:inherit">${esc(i.name)}</a><div class="mono" style="font-size:.8rem;color:var(--muted)">${priceHTML(i)} · ${STATUS[i.status]}</div></div>
         <div class="qty"><button type="button" data-dec="${esc(i.id)}" aria-label="減少">−</button><span class="mono">${i.qty}</span><button type="button" data-inc="${esc(i.id)}" aria-label="增加">+</button></div>
-        <div class="mono">${priceText(i,i.qty)}</div>
+        <div class="mono">${priceHTML(i,i.qty)}</div>
       </div>`).join("") + `<div class="total"><span>商品小計</span><span class="mono">${fmt(total)}</span></div>`;
   }
   updateCartCount();
