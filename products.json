@@ -1,10 +1,19 @@
 {
   "lineId": "chihshop",
   "cutoff": "2026/12/12",
-  "nextShip": "2026/01/10",
+  "nextShip": "2027/01/10",
   "eta": "01/15-01/18",
   "batch": "NY-0001",
   "products": [
+    {
+      "id": "pmxahjdkr",
+      "category": "doll",
+      "name": "Jellycat 其他動物系列(歡迎詢問)",
+      "description": "普通款、限定系列皆可做詢問~",
+      "price": 0,
+      "status": "preorder",
+      "image": "images/pmxahjdkr-mxahki9i.jpg"
+    },
     {
       "id": "pmwusdwys",
       "category": "cmwovguph",
@@ -37,7 +46,7 @@
       "category": "doll",
       "name": "Sonny Angel Hippers 系列 (歡迎詢問)",
       "description": "普通款、限定系列皆可做詢問~",
-      "price": 9999999,
+      "price": 0,
       "status": "preorder",
       "image": "images/pmwt6otqa-mwt6tfai.jpg"
     },
@@ -107,7 +116,7 @@
     {
       "id": "t2",
       "category": "doll",
-      "name": "範例｜Trader Joe's 經典帆布購物袋",
+      "name": "胖胖薯條 紐約限定🇺🇸 Amuseables Rustic Fries",
       "description": "大容量，耐重可重複使用",
       "price": 390,
       "status": "instock",
@@ -157,6 +166,15 @@
       "price": 520,
       "status": "preorder",
       "image": "images/t4-mwkltj7b.jpg"
+    },
+    {
+      "id": "pmxahcta5",
+      "category": "doll",
+      "name": "Jellycat 其他食物系列 (歡迎詢問)",
+      "description": "普通款、限定系列皆可做詢問~",
+      "price": 0,
+      "status": "preorder",
+      "image": "images/pmxahcta5-mxahdm2g.jpg"
     },
     {
       "id": "p4",
