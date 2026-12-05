@@ -1,9 +1,9 @@
 {
-  "lineId": "",
-  "cutoff": "2026/11/20",
-  "nextShip": "2026/11/24",
-  "eta": "12/14 – 12/15",
-  "batch": "NY-2611",
+  "lineId": "chihshop",
+  "cutoff": "2026/12/12",
+  "nextShip": "2026/01/10",
+  "eta": "01/15-01/18",
+  "batch": "NY-0001",
   "products": [
     {
       "id": "pmwusdwys",
@@ -207,6 +207,6 @@
       "name": "Stanley"
     }
   ],
-  "siteName": "明箱小舖｜紐約代購",
+  "siteName": "奇斯小舖｜紐約代購",
   "orderEndpoint": "https://script.google.com/macros/s/AKfycbyrRqPaG34M8xkQj_oNqTeosrmqRDHLbE6q2HxBT_2XfYmhTXgaE7XNdAzZKKK7awvH/exec"
 }
