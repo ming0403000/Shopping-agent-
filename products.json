@@ -6,6 +6,15 @@
   "batch": "NY-0001",
   "products": [
     {
+      "id": "pmxcy2nsh",
+      "category": "cmwovh6hs",
+      "name": "Sonny Angel Hippers x shu uemura植村秀",
+      "description": "Sonny Angel Hippers x shu uemura系列",
+      "price": 350,
+      "status": "preorder",
+      "image": "images/pmxcy2nsh-mxcy32ue.jpg"
+    },
+    {
       "id": "pmxahjdkr",
       "category": "doll",
       "name": "Jellycat 其他動物系列(歡迎詢問)",
