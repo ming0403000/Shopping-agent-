@@ -74,7 +74,7 @@
       "name": "冰淇淋熊熊 紐約限定🇺🇸 Oatus Bear with Ice Cream",
       "description": "大小：長23X寬15X深度16 cm。",
       "price": 2490,
-      "status": "preorder",
+      "status": "instock",
       "image": "images/p3-mwdhc3oq.jpg"
     },
     {
@@ -83,7 +83,7 @@
       "name": "胖胖薯條 紐約限定🇺🇸 Amuseables Rustic Fries",
       "description": "大容量，耐重可重複使用",
       "price": 3450,
-      "status": "instock",
+      "status": "preorder",
       "image": "images/t2-mwklt1vv.jpg"
     },
     {
@@ -92,7 +92,7 @@
       "name": "莓果起司蛋糕 紐約限定🇺🇸  Crember Cheesecake",
       "description": "大小：長20X高9 cm。",
       "price": 1890,
-      "status": "preorder",
+      "status": "instock",
       "image": "images/p5-mwdhcvm1.jpg"
     },
     {
@@ -110,7 +110,7 @@
       "name": "熱狗堡 紐約限定🇺🇸  Amuseables Breck Hot Dog",
       "description": "30cm，收藏款",
       "price": 3450,
-      "status": "soldout",
+      "status": "preorder",
       "image": "images/p6-mwklsi3l.jpg"
     },
     {
@@ -119,7 +119,7 @@
       "name": "麥肯娜漢堡 紐約限定🇺🇸 Amuseables McKenna Burger",
       "description": "拉鍊保冷設計，買菜野餐都好用",
       "price": 3450,
-      "status": "instock",
+      "status": "preorder",
       "image": "images/t3-mwklt7mh.jpg"
     },
     {
@@ -155,7 +155,7 @@
       "name": "老鷹 美國限定🇺🇸 Algernon Eagle",
       "description": "小尺寸，多色可選，顏色請備註",
       "price": 3190,
-      "status": "instock",
+      "status": "preorder",
       "image": "images/t1-mwklssei.jpg"
     }
   ],
