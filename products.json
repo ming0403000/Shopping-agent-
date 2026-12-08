@@ -229,5 +229,15 @@
     }
   ],
   "siteName": "奇斯小舖｜紐約代購",
-  "orderEndpoint": "https://script.google.com/macros/s/AKfycbyrRqPaG34M8xkQj_oNqTeosrmqRDHLbE6q2HxBT_2XfYmhTXgaE7XNdAzZKKK7awvH/exec"
+  "orderEndpoint": "https://script.google.com/macros/s/AKfycbyrRqPaG34M8xkQj_oNqTeosrmqRDHLbE6q2HxBT_2XfYmhTXgaE7XNdAzZKKK7awvH/exec",
+  "promo": {
+    "on": true,
+    "text": "",
+    "every": 2,
+    "off": 100,
+    "cats": [
+      "doll",
+      "cmwklq364"
+    ]
+  }
 }
