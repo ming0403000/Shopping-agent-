@@ -51,11 +51,20 @@
       "image": "images/pmwt6otqa-mxcxonkt.jpg"
     },
     {
+      "id": "pmxdzl63k",
+      "category": "tj",
+      "name": "Trader Joe's 帆布袋 (大) 經典款",
+      "description": "大小：長51X高36.5X深度15 cm。",
+      "price": 250,
+      "status": "instock",
+      "image": "images/pmxdzl63k-mxdzljej.jpg"
+    },
+    {
       "id": "pmwt65r67",
       "category": "tj",
       "name": "Trader Joe's 帆布袋 (小) 寶石限定色",
       "description": "十二月限定色！大小：長30X高27X深度10 cm。四種顏色皆有現貨",
-      "price": 180,
+      "price": 190,
       "status": "instock",
       "image": "images/pmwt65r67-mxcwj6p3.jpg"
     },
@@ -64,72 +73,80 @@
       "category": "doll",
       "name": "草莓奶昔 紐約限定🇺🇸 Fao Bubbeca Milkshake",
       "description": "大小：長20X寬9 cm。",
-      "price": 2090,
+      "price": 2040,
       "status": "instock",
-      "image": "images/p1-mwdh767w.jpg"
+      "image": "images/p1-mwdh767w.jpg",
+      "originalPrice": 2090
     },
     {
       "id": "p3",
       "category": "doll",
       "name": "冰淇淋熊熊 紐約限定🇺🇸 Oatus Bear with Ice Cream",
       "description": "大小：長23X寬15X深度16 cm。",
-      "price": 2490,
+      "price": 2440,
       "status": "instock",
-      "image": "images/p3-mwdhc3oq.jpg"
+      "image": "images/p3-mwdhc3oq.jpg",
+      "originalPrice": 2490
     },
     {
       "id": "t2",
       "category": "doll",
       "name": "胖胖薯條 紐約限定🇺🇸 Amuseables Rustic Fries",
-      "description": "尺寸大小準備中",
-      "price": 3450,
+      "description": "大小：長22X寬12 cmX深度12。",
+      "price": 3400,
       "status": "preorder",
-      "image": "images/t2-mwklt1vv.jpg"
+      "image": "images/t2-mwklt1vv.jpg",
+      "originalPrice": 3450
     },
     {
       "id": "p5",
       "category": "doll",
       "name": "莓果起司蛋糕 紐約限定🇺🇸  Crember Cheesecake",
       "description": "大小：長20X高9 cm。",
-      "price": 1890,
+      "price": 1840,
       "status": "instock",
-      "image": "images/p5-mwdhcvm1.jpg"
+      "image": "images/p5-mwdhcvm1.jpg",
+      "originalPrice": 1890
     },
     {
       "id": "p2",
       "category": "doll",
       "name": "巧克力黑白餅乾 紐約限定🇺🇸  Nibblechip Cookie",
       "description": "大小：長13X高13X深度5 cm。",
-      "price": 1650,
+      "price": 1600,
       "status": "instock",
-      "image": "images/p2-mwdhbw46.jpg"
+      "image": "images/p2-mwdhbw46.jpg",
+      "originalPrice": 1650
     },
     {
       "id": "p6",
       "category": "doll",
       "name": "熱狗堡 紐約限定🇺🇸  Amuseables Breck Hot Dog",
-      "description": "尺寸大小準備中",
-      "price": 3450,
+      "description": "大小：高17X寬25X深度8 cm。",
+      "price": 3400,
       "status": "preorder",
-      "image": "images/p6-mwklsi3l.jpg"
+      "image": "images/p6-mwklsi3l.jpg",
+      "originalPrice": 3450
     },
     {
       "id": "t3",
       "category": "doll",
       "name": "麥肯娜漢堡 紐約限定🇺🇸 Amuseables McKenna Burger",
-      "description": "尺寸大小準備中",
-      "price": 3450,
+      "description": "大小：高22X寬14X深度8 cm。",
+      "price": 3400,
       "status": "preorder",
-      "image": "images/t3-mwklt7mh.jpg"
+      "image": "images/t3-mwklt7mh.jpg",
+      "originalPrice": 3450
     },
     {
       "id": "t4",
       "category": "doll",
       "name": "芝心披薩 紐約限定🇺🇸 Amuseables Cristuff Pizza",
-      "description": "尺寸大小準備中",
-      "price": 3450,
+      "description": "大小：高26X寬16X深度4 cm。",
+      "price": 3400,
       "status": "preorder",
-      "image": "images/t4-mwkltj7b.jpg"
+      "image": "images/t4-mwkltj7b.jpg",
+      "originalPrice": 3450
     },
     {
       "id": "pmxahcta5",
@@ -145,18 +162,20 @@
       "category": "cmwklq364",
       "name": " 紐約鴿子 紐約限定🇺🇸 Fao Strutton Pigeon",
       "description": "大小：長14X高10X深度10 cm。",
-      "price": 1890,
+      "price": 1840,
       "status": "instock",
-      "image": "images/p4-mwdhcq67.jpg"
+      "image": "images/p4-mwdhcq67.jpg",
+      "originalPrice": 1890
     },
     {
       "id": "t1",
       "category": "cmwklq364",
       "name": "老鷹 美國限定🇺🇸 Algernon Eagle",
-      "description": "小尺寸，多色可選，顏色請備註",
-      "price": 3190,
+      "description": "大小：高40X寬25X深度16 cm。",
+      "price": 3140,
       "status": "preorder",
-      "image": "images/t1-mwklssei.jpg"
+      "image": "images/t1-mwklssei.jpg",
+      "originalPrice": 3190
     }
   ],
   "categories": [
