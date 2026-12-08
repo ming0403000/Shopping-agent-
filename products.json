@@ -92,7 +92,7 @@
       "id": "t2",
       "category": "doll",
       "name": "胖胖薯條 紐約限定🇺🇸 Amuseables Rustic Fries",
-      "description": "大小：長22X寬12 cmX深度12。",
+      "description": "大小：長22X寬12X深度12 cm。",
       "price": 3400,
       "status": "preorder",
       "image": "images/t2-mwklt1vv.jpg",
@@ -147,6 +147,16 @@
       "status": "preorder",
       "image": "images/t4-mwkltj7b.jpg",
       "originalPrice": 3450
+    },
+    {
+      "id": "pmxebru8b",
+      "category": "doll",
+      "name": "Jellycat 巨型胖胖茄子娃娃  Amuseables Eggplant",
+      "description": "大小：高45X寬24X深度16 cm。",
+      "price": 2450,
+      "status": "preorder",
+      "image": "images/pmxebru8b-mxebspfy.jpg",
+      "originalPrice": 2490
     },
     {
       "id": "pmxahcta5",
