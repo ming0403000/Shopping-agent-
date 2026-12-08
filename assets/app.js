@@ -21,6 +21,18 @@ const priceHTML = (p, qty=1) => onSale(p)
   ? `<s class="was">${fmt(p.originalPrice*qty)}</s><span class="now">${fmt(p.price*qty)}</span>`
   : esc(priceText(p, qty));
 const sumItems = items => items.reduce((s,i)=>s+(isAsk(i)?0:i.price*i.qty),0);
+/* 組合優惠（後台設定，存在 products.json 的 promo）：
+   勾選的分類裡任選，每湊滿 every 件折 off 元；特價商品也算，詢價商品不算。 */
+const promoOn = () => { const P = DATA.promo; return !!(P && P.on && Number(P.every) >= 2 && Number(P.off) > 0 && Array.isArray(P.cats) && P.cats.length); };
+const inPromo = p => promoOn() && DATA.promo.cats.includes(p.category) && !isAsk(p);
+const promoText = () => String(DATA.promo?.text || "").trim() || `指定商品任選 ${DATA.promo.every} 件折 ${fmt(DATA.promo.off)}`;
+function promoCalc(items){
+  if (!promoOn()) return {count:0, sets:0, discount:0, need:0};
+  const every = Number(DATA.promo.every), off = Number(DATA.promo.off);
+  const count = items.reduce((s,i)=>s+(inPromo(i)?i.qty:0),0);
+  const sets = Math.floor(count / every);
+  return {count, sets, discount: sets * off, need: count % every ? every - count % every : 0};
+}
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const val = id => $(id).value.trim();
 const params = new URLSearchParams(location.search);
@@ -42,7 +54,7 @@ function updateCartCount(){
   const items = cartItems(); const n = items.reduce((s,i)=>s+i.qty,0);
   document.querySelectorAll(".cart-link .count").forEach(el => { el.textContent = n; el.toggleAttribute("data-zero", n===0); });
   const bar = $("cartbar");
-  if (bar){ bar.hidden = n===0 || PAGE==="order"; $("cartbarText").textContent = `已選 ${n} 件・${fmt(sumItems(items))}`; }
+  if (bar){ bar.hidden = n===0 || PAGE==="order"; $("cartbarText").textContent = `已選 ${n} 件・${fmt(sumItems(items) - promoCalc(items).discount)}`; }
 }
 
 /* ---------- 插圖（沒有照片時顯示） ---------- */
@@ -211,6 +223,7 @@ function pageProduct(){
       <span class="badge ${esc(p.status)} status-badge">${STATUS[p.status]||""}</span>
       <h1>${esc(p.name)}</h1>
       <div class="price">${priceHTML(p)}${onSale(p)?` <span class="badge sale inline">省 ${fmt(p.originalPrice-p.price)}</span>`:""}</div>
+      ${inPromo(p)?`<p class="promo-tag">${esc(promoText())}</p>`:""}
       ${p.description?`<p class="desc">${esc(p.description)}</p>`:""}
       <div class="buy">
         ${soldout ? `<button class="btn btn-ghost" disabled>已售完</button><a class="btn btn-primary" href="wish.html?item=${encodeURIComponent(p.name)}">許願補貨</a>` : `
@@ -261,9 +274,17 @@ function renderCart(){
         <div style="min-width:0"><a href="${productURL(i)}" style="color:inherit">${esc(i.name)}</a><div class="mono" style="font-size:.8rem;color:var(--muted)">${priceHTML(i)} · ${STATUS[i.status]}</div></div>
         <div class="qty"><button type="button" data-dec="${esc(i.id)}" aria-label="減少">−</button><span class="mono">${i.qty}</span><button type="button" data-inc="${esc(i.id)}" aria-label="增加">+</button></div>
         <div class="mono">${priceHTML(i,i.qty)}</div>
-      </div>`).join("") + `<div class="total"><span>商品小計</span><span class="mono">${fmt(total)}</span></div>`;
+      </div>`).join("") + cartFoot(items, total);
   }
   updateCartCount();
+}
+function cartFoot(items, total){
+  const pr = promoCalc(items);
+  let h = `<div class="total"><span>商品小計</span><span class="mono">${fmt(total)}</span></div>`;
+  if (pr.discount) h += `<div class="promo-line"><span>${esc(promoText())}${pr.sets > 1 ? ` ×${pr.sets}` : ""}</span><span class="mono">−${fmt(pr.discount)}</span></div>
+    <div class="total grand"><span>折扣後小計</span><span class="mono">${fmt(total - pr.discount)}</span></div>`;
+  if (pr.need) h += `<p class="promo-hint">${esc(promoText())}：再加 ${pr.need} 件就${pr.sets ? "再" : ""}折 ${fmt(DATA.promo.off)}，<a href="shop.html">去挑選 →</a></p>`;
+  return h;
 }
 function pageOrder(){
   renderCart();
@@ -282,14 +303,19 @@ function pageOrder(){
     if(!val("o-line")) missing.push("LINE ID 或手機");
     if(missing.length){ err.textContent = "請補上：" + missing.join("、"); err.hidden=false; return; }
     err.hidden = true;
+    const pr = promoCalc(items);
     const payload = {type:"order", website:val("o-hp"),
+      subtotal: sumItems(items), discount: pr.discount, promo: pr.discount ? promoText() : "",
       items: items.map(i=>({id:i.id, name:i.name, qty:i.qty})),
       name:val("o-name"), contact:val("o-line"), ship:val("o-ship"), store:val("o-store"), note:val("o-note")};
     const btn = $("o-submit"); btn.disabled = true; btn.textContent = "送出中…";
     try{
       const r = await sendToShop(payload);
       $("o-id").textContent = r.id;
-      $("o-total").textContent = r.hasAsk ? "清單裡有詢價商品，我們會跟你報價後再確認總金額。" : (r.total ? `應付金額：${fmt(r.total)}（含運費 ${fmt(r.fee||0)}，以我們確認的金額為準）` : "");
+      /* 試算表程式還沒算折扣（沒回傳 discount）時，先在這裡扣掉，客人看到的金額才會對 */
+      const disc = r.discount != null ? Number(r.discount) : pr.discount;
+      const due = r.discount != null ? r.total : r.total - pr.discount;
+      $("o-total").textContent = r.hasAsk ? "清單裡有詢價商品，我們會跟你報價後再確認總金額。" : (r.total ? `應付金額：${fmt(due)}（含運費 ${fmt(r.fee||0)}${disc ? `，已折 ${fmt(disc)}` : ""}，以我們確認的金額為準）` : "");
       $("o-done").hidden = false;
       cart = {}; saveCart(); renderCart();
       ["o-store","o-note"].forEach(id => $(id).value = "");

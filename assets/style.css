@@ -246,3 +246,10 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px
 .cart-item .now{color:var(--rose)}
 .badge.sale{left:auto;right:10px;background:var(--rose);color:#fff}
 .badge.sale.inline{position:static;vertical-align:middle;margin-left:8px;font-family:var(--font-body);font-size:.8rem}
+
+/* 組合優惠 */
+.promo-line{display:flex;justify-content:space-between;gap:12px;color:var(--rose);font-size:.92rem;padding-top:8px}
+.total.grand{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.promo-hint{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--rose-soft);color:var(--ink);font-size:.88rem}
+.promo-hint a{color:var(--rose)}
+.promo-tag{display:inline-block;align-self:flex-start;width:fit-content;margin:0;padding:4px 12px;border-radius:999px;background:var(--rose-soft);color:var(--rose);font-size:.85rem;font-weight:500}
