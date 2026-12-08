@@ -74,6 +74,11 @@ header.top .sub{color:var(--muted);font-size:.9rem}
 ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
 ol.steps code{font-family:var(--font-mono);background:var(--navy-soft);border-radius:6px;padding:1px 6px;font-size:.85em}
 .check{display:flex;align-items:center;gap:8px;font-size:.9rem}
+.promo-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.pr-cats{display:flex;flex-wrap:wrap;gap:8px 18px}
+.pr-cats .check{white-space:nowrap}
+.pr-cats input{width:auto;padding:0}
+@media (max-width:700px){.promo-grid{grid-template-columns:1fr 1fr}.promo-grid .field:first-child{grid-column:1/-1}}
 
 .pubbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pubbar .state{font-size:.9rem}
@@ -229,6 +234,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="field"><label for="s-orderEndpoint">訂單接收網址</label><input id="s-orderEndpoint" data-shop="orderEndpoint" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false"></div>
     </section>
 
+    <section class="panel" id="promoBox">
+      <div><h2>組合優惠</h2><p class="hint">例如「JellyCat 任選 2 隻折 NT$100」。在勾選的分類裡任選，每湊滿件數就折一次（2 隻折 100、4 隻折 200）；特價商品也算，「歡迎詢價」的商品不算。客人在商品頁和下單頁會看到優惠，下單頁會直接扣掉折扣。</p></div>
+      <label class="check"><input type="checkbox" id="pr-on"> 啟用組合優惠</label>
+      <div class="promo-grid">
+        <div class="field"><label for="pr-text">優惠名稱（客人看到的文字）</label><input id="pr-text" maxlength="30" placeholder="JellyCat 任選 2 隻折 NT$100"></div>
+        <div class="field"><label for="pr-every">每買幾件</label><input id="pr-every" type="number" min="2" step="1" value="2"></div>
+        <div class="field"><label for="pr-off">折多少（NT$）</label><input id="pr-off" type="number" min="0" step="10" value="100"></div>
+      </div>
+      <div class="field"><label>適用分類</label><div id="pr-cats" class="pr-cats"></div></div>
+    </section>
+
     <section class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <div><h2>商品分類</h2><p class="hint">就是網站上「全部」旁邊的分類按鈕。沒有商品的分類不會顯示在網站上。</p></div>
@@ -378,7 +394,27 @@ function imgSrc(path){
 }
 function renderShop(){
   document.querySelectorAll("[data-shop]").forEach(inp => inp.value = DATA[inp.dataset.shop] ?? "");
-  renderName(); renderHeroPreview();
+  renderName(); renderHeroPreview(); renderPromo();
+}
+/* 組合優惠：存在 products.json 的 promo */
+function renderPromo(){
+  const P = DATA.promo || {};
+  $("pr-on").checked = !!P.on;
+  $("pr-text").value = P.text || "";
+  $("pr-every").value = P.every || 2;
+  $("pr-off").value = P.off ?? 100;
+  const on = new Set(P.cats || []);
+  $("pr-cats").innerHTML = DATA.categories.map(c => `<label class="check"><input type="checkbox" value="${esc(c.id)}" ${on.has(c.id) ? "checked" : ""}> ${esc(c.name || "（未命名）")}</label>`).join("");
+}
+function readPromo(){
+  DATA.promo = {
+    on: $("pr-on").checked,
+    text: $("pr-text").value,
+    every: Math.max(2, Math.floor(Number($("pr-every").value) || 2)),
+    off: Math.max(0, Number($("pr-off").value) || 0),
+    cats: [...document.querySelectorAll("#pr-cats input:checked")].map(x => x.value)
+  };
+  setDirty(true);
 }
 /* 首頁大標題預覽：空白時用欄位的灰色預設字 */
 function renderHeroPreview(){
@@ -467,14 +503,21 @@ function renderCats(msg){
       ${msg && msg.i === i ? `<p class="cat-err">${esc(msg.text)}</p>` : ""}
     </div>`;
   }).join("") || `<p class="empty">還沒有分類。</p>`;
+  if (DATA.promo) DATA.promo.cats = (DATA.promo.cats || []).filter(id => C.some(c => c.id === id));
+  renderPromo();
 }
 function renderAll(){ renderShop(); renderCats(); renderList(); }
 
 /* ===================== 編輯 ===================== */
+$("promoBox").addEventListener("input", readPromo);
+$("promoBox").addEventListener("change", readPromo);
 document.addEventListener("input", e => {
+  if (e.target.closest("#promoBox")) return;
   if (e.target.hasAttribute("data-cname")){
     const i = Number(e.target.closest(".crow").dataset.ci);
     DATA.categories[i].name = e.target.value; setDirty(true);
+    const pl = document.querySelector(`#pr-cats input[value="${CSS.escape(DATA.categories[i].id)}"]`);
+    if (pl) pl.nextSibling.textContent = " " + (e.target.value || "（未命名）");
     document.querySelectorAll('select[data-k="category"]').forEach(sel => {
       const o = sel.querySelector(`option[value="${CSS.escape(DATA.categories[i].id)}"]`); if (o) o.textContent = e.target.value || "（未命名）";
     });
@@ -629,6 +672,12 @@ $("publishBtn").addEventListener("click", async () => {
   DATA.siteName = DATA.siteName.trim();
   const badCat = DATA.categories.findIndex(c => !String(c.name || "").trim());
   if (badCat >= 0){ showMsg(`第 ${badCat + 1} 個分類還沒取名字，填好再發佈。`, false); return; }
+  const P = DATA.promo;
+  if (P && P.on){
+    if (!P.cats.length){ showMsg("組合優惠已啟用，但還沒勾選適用分類。", false); return; }
+    if (!(P.off > 0)){ showMsg("組合優惠的折扣金額要大於 0。", false); $("pr-off").focus(); return; }
+    P.text = String(P.text || "").trim();
+  }
   const bad = DATA.products.findIndex(p => !String(p.name || "").trim() || p.price === "" || !(Number(p.price) >= 0));
   if (bad >= 0){ showMsg(`第 ${bad + 1} 個商品還沒填名稱或售價，填好再發佈。`, false); return; }
   const btn = $("publishBtn"); btn.disabled = true; btn.textContent = "發佈中…";
