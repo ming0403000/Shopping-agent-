@@ -102,7 +102,7 @@
       "id": "p5",
       "category": "doll",
       "name": "莓果起司蛋糕 紐約限定🇺🇸  Crember Cheesecake",
-      "description": "大小：長20X高9 cm。",
+      "description": "大小：高9X寬15X深度9 cm。",
       "price": 1840,
       "status": "instock",
       "image": "images/p5-mwdhcvm1.jpg",
@@ -151,7 +151,7 @@
     {
       "id": "pmxebru8b",
       "category": "doll",
-      "name": "Jellycat 巨型胖胖茄子娃娃  Amuseables Eggplant",
+      "name": "巨型胖胖茄子娃娃  Amuseables Eggplant",
       "description": "大小：高45X寬24X深度16 cm。",
       "price": 2450,
       "status": "preorder",
@@ -186,6 +186,16 @@
       "status": "preorder",
       "image": "images/t1-mwklssei.jpg",
       "originalPrice": 3190
+    },
+    {
+      "id": "pmxecrb8u",
+      "category": "cmwklq364",
+      "name": "Rufferty 小狗絨毛娃娃（Junior 款）",
+      "description": "大小：高18X寬13X深度13 cm。",
+      "price": 1740,
+      "status": "preorder",
+      "image": "images/pmxecrb8u-mxecrzhw.jpg",
+      "originalPrice": 1790
     }
   ],
   "categories": [
