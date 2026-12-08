@@ -91,7 +91,7 @@ function cardHTML(p){
   return `<article class="card">
     <a class="hit" href="${productURL(p)}">
       <div class="pic" style="background:${p.image ? "var(--bg)" : illoBg(p)}">
-        <span class="badge ${esc(p.status)}">${STATUS[p.status]||""}</span>${onSale(p)?`<span class="badge sale">特價 −${offPct(p)}%</span>`:""}${picHTML(p)}
+        <span class="badge ${esc(p.status)}">${STATUS[p.status]||""}</span>${onSale(p)?`<span class="badge sale">特價</span>`:""}${picHTML(p)}
       </div>
       <div class="info" style="padding-bottom:0"><h3>${esc(p.name)}</h3>${p.description?`<p class="desc">${esc(p.description)}</p>`:""}</div>
     </a>
