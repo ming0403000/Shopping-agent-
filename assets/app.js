@@ -97,7 +97,7 @@ function cardHTML(p){
     </a>
     <div class="info" style="flex:0;padding-top:6px">
       <div class="meta">
-        <span class="price">${priceHTML(p)}${p.status==="preorder"&&!isAsk(p)?' <small>訂金 30–50%</small>':''}</span>
+        <span class="price">${priceHTML(p)}${p.status==="preorder"&&!isAsk(p)?' <small>訂金 50%</small>':''}</span>
         ${addBtnHTML(p)}
       </div>
     </div>
@@ -204,7 +204,7 @@ function pageProduct(){
   $("crumbs").innerHTML = `<a href="index.html">首頁</a>›<a href="shop.html">全部商品</a>${cat?`›<a href="shop.html?cat=${encodeURIComponent(p.category)}">${esc(cat)}</a>`:""}›<span>${esc(p.name)}</span>`;
   let qty = 1;
   const soldout = p.status === "soldout";
-  const payNote = isAsk(p) ? "先詢價，確認後再付款" : p.status==="preorder" ? "先付 30–50% 訂金，到台後付尾款" : "確認有貨後全額匯款";
+  const payNote = isAsk(p) ? "先詢價，確認後再付款" : p.status==="preorder" ? "先付 50% 訂金，到台後付尾款" : "確認有貨後全額匯款";
   box.innerHTML = `
     <div class="pic" style="background:${p.image ? "var(--bg)" : illoBg(p)}">${picHTML(p, false)}</div>
     <div class="body">
@@ -224,7 +224,7 @@ function pageProduct(){
         <li><span>價格包含</span><span>商品、美國消費稅、紐約寄台灣國際運費</span></li>
         <li><span>付款方式</span><span>${payNote}</span></li>
         <li><span>台灣取貨</span><span>7-11／全家店到店 +NT$60，或台北面交</span></li>
-        <li><span>預計到貨</span><span>下單後約 3–4 週（<a href="guide.html#schedule">看出貨時程</a>）</span></li>
+        <li><span>預計到貨</span><span>截單後約 3–4 週（<a href="guide.html#schedule">看出貨時程</a>）</span></li>
       </ul>
     </div>`;
   wireFallbacks(box);
@@ -312,13 +312,13 @@ function pageWish(){
     if(!val("w-line")) missing.push("LINE ID 或手機");
     if(missing.length){ err.textContent = "請補上：" + missing.join("、"); err.hidden=false; return; }
     err.hidden = true;
-    const payload = {type:"wish", website:val("w-hp"), link:val("w-link"), qty:val("w-qty"), budget:val("w-budget"),
+    const payload = {type:"wish", website:val("w-hp"), link:val("w-link"), qty:val("w-qty"), budget:"",
       note:val("w-note"), name:val("w-name"), contact:val("w-line")};
     const btn = $("w-submit"); btn.disabled = true; btn.textContent = "送出中…";
     try{
       const r = await sendToShop(payload);
       $("w-id").textContent = r.id; $("w-done").hidden = false;
-      ["w-link","w-budget","w-note"].forEach(id => $(id).value = ""); $("w-qty").value = 1;
+      ["w-link","w-note"].forEach(id => $(id).value = ""); $("w-qty").value = 1;
     }catch(ex){
       err.textContent = ex.userMsg || "送出失敗，可能是網路不穩，請再按一次「送出許願」。"; err.hidden = false;
     }finally{ btn.disabled = false; btn.textContent = "送出許願"; }

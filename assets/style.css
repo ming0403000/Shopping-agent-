@@ -37,7 +37,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:20px;flex-wrap:wrap}
 .brand{font-family:var(--font-display);font-size:1.35rem;display:flex;align-items:center;gap:10px}
-.brand-mark{width:36px;height:36px;border-radius:50%;background:var(--rose);display:grid;place-items:center}
+.brand-mark{width:40px;height:40px;display:block;flex-shrink:0}
 nav.links{display:flex;gap:16px;flex-wrap:wrap;font-size:.95rem}
 nav.links a{color:var(--muted);text-decoration:none}
 nav.links a:hover{color:var(--ink)}
@@ -226,7 +226,7 @@ footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--ink)}
 footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
 @media (max-width:760px){footer{grid-template-columns:1fr 1fr}footer .about-col{grid-column:1/-1}}
-@media (max-width:480px){.brand{font-size:1.08rem;white-space:nowrap}.brand-mark{width:30px;height:30px}.cart-link{padding:5px 10px}}
+@media (max-width:480px){.brand{font-size:1.08rem;white-space:nowrap}.brand-mark{width:32px;height:32px}.cart-link{padding:5px 10px}}
 
 /* 已加入的按鈕：再按一次可取消 */
 .add .t-rm{display:none}
