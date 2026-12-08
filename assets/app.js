@@ -201,7 +201,7 @@ function pageProduct(){
   }
   document.body.dataset.title = p.name; document.title = `${p.name}｜${siteName()}`;
   const cat = catName(p.category);
-  $("crumbs").innerHTML = `<a href="index.html">首頁</a>›<a href="shop.html">全部商品</a>${cat?`›<a href="shop.html?cat=${encodeURIComponent(p.category)}">${esc(cat)}</a>`:""}›<span>${esc(p.name)}</span>`;
+  $("crumbs").innerHTML = `<a href="/">首頁</a>›<a href="shop.html">全部商品</a>${cat?`›<a href="shop.html?cat=${encodeURIComponent(p.category)}">${esc(cat)}</a>`:""}›<span>${esc(p.name)}</span>`;
   let qty = 1;
   const soldout = p.status === "soldout";
   const payNote = isAsk(p) ? "先詢價，確認後再付款" : p.status==="preorder" ? "先付 50% 訂金，到台後付尾款" : "確認有貨後全額匯款";
