@@ -55,7 +55,7 @@
       "category": "tj",
       "name": "Trader Joe's 帆布袋 (大) 經典款",
       "description": "大小：長51X高36.5X深度15 cm。",
-      "price": 250,
+      "price": 270,
       "status": "instock",
       "image": "images/pmxdzl63k-mxdzljej.jpg"
     },
@@ -64,9 +64,18 @@
       "category": "tj",
       "name": "Trader Joe's 帆布袋 (小) 寶石限定色",
       "description": "十二月限定色！大小：長30X高27X深度10 cm。四種顏色皆有現貨",
-      "price": 190,
+      "price": 200,
       "status": "instock",
       "image": "images/pmwt65r67-mxcwj6p3.jpg"
+    },
+    {
+      "id": "pmxh3ksv3",
+      "category": "tj",
+      "name": "Trader Joe's  季節限定盲盒包(一袋3入)",
+      "description": "限量的驚喜盲盒包！趕快來試試手氣~",
+      "price": 330,
+      "status": "instock",
+      "image": "images/pmxh3ksv3-mxh3lbrz.jpg"
     },
     {
       "id": "p1",
