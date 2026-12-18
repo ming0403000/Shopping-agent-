@@ -6,6 +6,42 @@
   "batch": "NY-0001",
   "products": [
     {
+      "id": "pmxte2xat",
+      "category": "doll",
+      "name": "喀什米爾麻花針織小熊-溫暖白",
+      "description": "坐下尺寸高約19.7 公分，免運費。",
+      "price": 8490,
+      "status": "preorder",
+      "image": "images/pmxte2xat-mxte3guf.jpg"
+    },
+    {
+      "id": "pmxsq6x1d",
+      "category": "doll",
+      "name": "大款麻花毛衣 Polo 熊-柔粉色",
+      "description": "坐下尺寸高約45.7 公分，免運費。",
+      "price": 8490,
+      "status": "preorder",
+      "image": "images/pmxsq6x1d-mxsq7vp4.jpg"
+    },
+    {
+      "id": "pmxspthqt",
+      "category": "doll",
+      "name": "大款麻花毛衣 Polo 熊-奶油白",
+      "description": "坐下尺寸高約45.7 公分，免運費。",
+      "price": 8490,
+      "status": "preorder",
+      "image": "images/pmxspthqt-mxsq6uva.jpg"
+    },
+    {
+      "id": "pmxspbqt4",
+      "category": "cmxspady0",
+      "name": "大款麻花毛衣 Polo 熊-海軍藍",
+      "description": "坐下尺寸高約45.7 公分，免運費。",
+      "price": 8490,
+      "status": "preorder",
+      "image": "images/pmxspbqt4-mxsq66xd.jpg"
+    },
+    {
       "id": "pmxcy2nsh",
       "category": "cmwovh6hs",
       "name": "Sonny Angel Hippers x shu uemura植村秀",
@@ -235,6 +271,10 @@
     {
       "id": "cmwovkd0o",
       "name": "Stanley"
+    },
+    {
+      "id": "cmxspady0",
+      "name": "Ralph Lauren"
     }
   ],
   "siteName": "奇斯小舖｜紐約代購",
