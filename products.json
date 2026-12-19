@@ -6,10 +6,19 @@
   "batch": "NY-0001",
   "products": [
     {
+      "id": "pmxu4ohf6",
+      "category": "cmxspady0",
+      "name": "Pink Pony 小款粉紅麻花毛衣 Polo 熊",
+      "description": "坐下尺寸高約 19.7 公分，免運費。",
+      "price": 4690,
+      "status": "preorder",
+      "image": "images/pmxu4ohf6-mxu4oyd6.jpg"
+    },
+    {
       "id": "pmxtv5v97",
       "category": "cmxspady0",
       "name": "喀什米爾麻花針織小熊-珍珠藍",
-      "description": "坐下尺寸高約19.7 公分，免運費。",
+      "description": "坐下尺寸高約19.7 公分，免運費，材質為喀什米爾羊絨。",
       "price": 8490,
       "status": "preorder",
       "image": "images/pmxtv5v97-mxtv6b79.jpg"
@@ -18,7 +27,7 @@
       "id": "pmxtuc981",
       "category": "cmxspady0",
       "name": "喀什米爾麻花針織小熊-晨曦粉",
-      "description": "坐下尺寸高約19.7 公分，免運費。",
+      "description": "坐下尺寸高約19.7 公分，免運費，材質為喀什米爾羊絨。",
       "price": 8490,
       "status": "preorder",
       "image": "images/pmxtuc981-mxtuct3n.jpg"
@@ -27,7 +36,7 @@
       "id": "pmxtu7fwd",
       "category": "cmxspady0",
       "name": "喀什米爾麻花針織小熊-奶油黃",
-      "description": "坐下尺寸高約19.7 公分，免運費。",
+      "description": "坐下尺寸高約19.7 公分，免運費，材質為喀什米爾羊絨。",
       "price": 8490,
       "status": "preorder",
       "image": "images/pmxtu7fwd-mxtu8kd3.jpg"
@@ -36,7 +45,7 @@
       "id": "pmxte2xat",
       "category": "cmxspady0",
       "name": "喀什米爾麻花針織小熊-溫暖白",
-      "description": "坐下尺寸高約19.7 公分，免運費。",
+      "description": "坐下尺寸高約19.7 公分，免運費，材質為喀什米爾羊絨。",
       "price": 8490,
       "status": "preorder",
       "image": "images/pmxte2xat-mxte3guf.jpg"
