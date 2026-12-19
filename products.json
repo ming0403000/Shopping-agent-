@@ -6,12 +6,30 @@
   "batch": "NY-0001",
   "products": [
     {
+      "id": "pmxtv5v97",
+      "category": "cmxspady0",
+      "name": "喀什米爾麻花針織小熊-珍珠藍",
+      "description": "坐下尺寸高約19.7 公分，免運費。",
+      "price": 8490,
+      "status": "instock",
+      "image": "images/pmxtv5v97-mxtv6b79.jpg"
+    },
+    {
+      "id": "pmxtuc981",
+      "category": "cmxspady0",
+      "name": "喀什米爾麻花針織小熊-晨曦粉",
+      "description": "坐下尺寸高約19.7 公分，免運費。",
+      "price": 8490,
+      "status": "preorder",
+      "image": "images/pmxtuc981-mxtuct3n.jpg"
+    },
+    {
       "id": "pmxtu7fwd",
       "category": "cmxspady0",
       "name": "喀什米爾麻花針織小熊-奶油黃",
       "description": "坐下尺寸高約19.7 公分，免運費。",
       "price": 8490,
-      "status": "instock",
+      "status": "preorder",
       "image": "images/pmxtu7fwd-mxtu8kd3.jpg"
     },
     {
